@@ -1,0 +1,19 @@
+{
+  "name": "hyderabad-power",
+  "version": "1.0.0",
+  "description": "HYDERABAD POWER: THE BATTLE FOR THE CITY - 3D Open-World Political Satire Game by CODEHOLICS",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "n8ao": "^2.1.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
