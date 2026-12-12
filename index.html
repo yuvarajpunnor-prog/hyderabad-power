@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYDERABAD POWER — The Battle for the City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-DDdEuvxP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C3w2uzqS.css">
+</head>
+<body>
+  <div id="game-root">
+    <!-- 3D WebGL Canvas Container -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loading-screen" class="overlay-screen active">
+      <div class="loading-box">
+        <div class="brand-tag">MISSION VI – BUILD THE UNBUILDABLE • TEAM CODEHOLICS</div>
+        <h1 class="game-logo">HYDERABAD POWER</h1>
+        <p class="game-subtitle">THE BATTLE FOR THE CITY</p>
+        <div class="loading-bar-track">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <div id="loading-status" class="loading-status">Initializing 3D World &amp; Rapier Physics...</div>
+        <p class="satire-banner">
+          FICTIONAL POLITICAL SATIRE: All characters, parties, landmarks, and dialogues are fictionalized parodies created purely for entertainment.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="main-menu" class="overlay-screen">
+      <div class="menu-gradient-backdrop"></div>
+      <div class="menu-layout">
+        <div class="menu-left">
+          <div class="hackathon-badge">TEAM CODEHOLICS • FICTIONAL POLITICAL SATIRE</div>
+          <h1 class="menu-title">HYDERABAD<br /><span>POWER</span></h1>
+          <h2 class="menu-subtitle">THE BATTLE FOR THE CITY</h2>
+          <p class="menu-tagline">
+            Roam a fictionalized Hyderabad-inspired 3D metropolis. Lead rallies, debate rivals, upgrade the city, and win the Grand Satire Election!
+          </p>
+
+          <nav class="menu-buttons">
+            <button id="btn-new-game" class="menu-btn primary">
+              <span class="btn-accent"></span>
+              <span>New Game</span>
+            </button>
+            <button id="btn-select-leader" class="menu-btn">
+              <span class="btn-accent"></span>
+              <span>Select Leader</span>
+            </button>
+            <button id="btn-continue" class="menu-btn" disabled>
+              <span class="btn-accent"></span>
+              <span>Continue</span>
+              <small id="continue-meta" class="btn-meta"></small>
+            </button>
+            <button id="btn-settings" class="menu-btn">
+              <span class="btn-accent"></span>
+              <span>Settings</span>
+            </button>
+            <button id="btn-how-to-play" class="menu-btn">
+              <span class="btn-accent"></span>
+              <span>How to Play</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="menu-right">
+          <div class="satire-card">
+            <h3>Fictional Satire Notice</h3>
+            <p>
+              Set in a stylized, fictionalized Hyderabad-inspired city featuring original parody landmarks like
+              <strong>QuadMinar Arch</strong>, <strong>Sagar Waters</strong>, and <strong>CyberSpire District</strong>.
+              No real-world statements are claimed or represented.
+            </p>
+            <div class="selected-leader-pill" id="menu-leader-pill">
+              Active Leader: <strong id="menu-leader-name">KCR (Gulabi Sena)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER SELECTION -->
+    <div id="character-select" class="overlay-screen">
+      <div class="char-select-backdrop"></div>
+      <div class="char-select-header">
+        <div>
+          <div class="section-kicker">CHOOSE YOUR FICTIONALIZED LEADER</div>
+          <h2>SELECT LEADER</h2>
+        </div>
+        <div class="satire-pill">100% Fictional Political Satire</div>
+      </div>
+
+      <div class="char-select-grid">
+        <div class="leader-card" data-leader="kcr" id="card-kcr">
+          <div class="leader-badge pink">BRS-INSPIRED • GULABI SENA</div>
+          <h3>KCR</h3>
+          <p class="leader-role">The Master Strategist &amp; Veteran Orator</p>
+          <ul class="leader-stats">
+            <li><span>HQ</span><strong>Gulabi Bhavan (West)</strong></li>
+            <li><span>Style</span><strong>White Kurta &amp; Iconic Pink Scarf</strong></li>
+            <li><span>Perk</span><strong>+15% Rally Crowd Hype</strong></li>
+            <li><span>Team</span><strong>Campaign Strategist, Media Spinners &amp; Convoy</strong></li>
+          </ul>
+          <button class="select-card-btn" data-select="kcr">Select KCR</button>
+        </div>
+
+        <div class="char-preview-stage">
+          <div class="preview-hint">3D Live Character Preview • Drag or Switch</div>
+          <div id="preview-leader-label" class="preview-leader-label">KCR — Gulabi Sena</div>
+        </div>
+
+        <div class="leader-card" data-leader="revanth" id="card-revanth">
+          <div class="leader-badge blue">CONGRESS-INSPIRED • PRAJA ALLIANCE</div>
+          <h3>REVANTH REDDY</h3>
+          <p class="leader-role">The High-Energy Challenger &amp; Street Campaigner</p>
+          <ul class="leader-stats">
+            <li><span>HQ</span><strong>Praja Bhavan (East)</strong></li>
+            <li><span>Style</span><strong>Crisp White Shirt &amp; Tricolour Sash</strong></li>
+            <li><span>Perk</span><strong>+15% Sprint &amp; Debate Speed</strong></li>
+            <li><span>Team</span><strong>Youth Mobilizers, Policy Advisors &amp; Escort</strong></li>
+          </ul>
+          <button class="select-card-btn" data-select="revanth">Select Revanth Reddy</button>
+        </div>
+      </div>
+
+      <div class="char-select-footer">
+        <button id="btn-char-back" class="secondary-btn">Back to Menu</button>
+        <button id="btn-char-start" class="primary-btn">Enter the City →</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-screen" class="overlay-screen modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>GAME SETTINGS</h2>
+          <button id="btn-settings-close" class="icon-close">✕</button>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <strong>Graphics Quality</strong>
+              <p>Adjust shadow detail &amp; draw distance for smooth laptop FPS</p>
+            </div>
+            <select id="set-quality">
+              <option value="low">Low (Max FPS)</option>
+              <option value="medium" selected>Medium (Balanced)</option>
+              <option value="high">High (Crisp Shadows)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Master Audio Volume</strong>
+              <p>Ambient city soundscape, engine audio, and crowd effects</p>
+            </div>
+            <input id="set-volume" type="range" min="0" max="100" value="70" />
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Mouse Sensitivity</strong>
+              <p>Camera look speed during third-person exploration</p>
+            </div>
+            <input id="set-sensitivity" type="range" min="20" max="200" value="100" />
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Day / Night Cycle Speed</strong>
+              <p>How quickly daylight transitions to neon Hyderabad nights</p>
+            </div>
+            <select id="set-daynight">
+              <option value="normal" selected>Normal</option>
+              <option value="fast">Fast Cinematic</option>
+              <option value="frozen-day">Locked Noon</option>
+              <option value="frozen-sunset">Locked Golden Sunset</option>
+              <option value="frozen-night">Locked Night</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Weather &amp; Road Surface</strong>
+              <p>Toggle clear Hyderabad sky or monsoon rain with wet-road reflections</p>
+            </div>
+            <select id="set-weather">
+              <option value="clear" selected>Clear Sky</option>
+              <option value="rain">Monsoon Rain (Wet Roads)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-settings-save" class="primary-btn">Save &amp; Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="howto-screen" class="overlay-screen modal-overlay">
+      <div class="modal-card wide">
+        <div class="modal-header">
+          <h2>HOW TO PLAY</h2>
+          <button id="btn-howto-close" class="icon-close">✕</button>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-block">
+            <h3>Controls</h3>
+            <div class="key-list">
+              <div><kbd>W A S D</kbd><span>Move / Drive &amp; Steer</span></div>
+              <div><kbd>SHIFT</kbd><span>Sprint on foot</span></div>
+              <div><kbd>SPACE</kbd><span>Jump / Handbrake in car</span></div>
+              <div><kbd>MOUSE</kbd><span>Click viewport to lock &amp; orbit camera</span></div>
+              <div><kbd>E</kbd><span>Enter or Exit nearby vehicle</span></div>
+              <div><kbd>F</kbd><span>Interact (NPCs, Missions, Recruit, Build)</span></div>
+              <div><kbd>H</kbd><span>Vehicle Horn (NPCs react!)</span></div>
+              <div><kbd>R</kbd><span>Toggle Monsoon Rain &amp; Wet Roads</span></div>
+              <div><kbd>T</kbd><span>Cycle Time (Noon / Sunset / Night)</span></div>
+              <div><kbd>TAB</kbd><span>Toggle Election &amp; Team Dashboard</span></div>
+              <div><kbd>ESC</kbd><span>Pause Menu</span></div>
+            </div>
+          </div>
+          <div class="howto-block">
+            <h3>Campaign Path</h3>
+            <ol class="howto-steps">
+              <li>Start at your faction's HQ. Talk to your <strong>Campaign Manager</strong> (press <kbd>F</kbd>) or follow the glowing beacon.</li>
+              <li>Complete all <strong>5 Satire Missions</strong>: Explore landmarks, deliver campaign kits, race to the Rally Ground, debate the rival leader, and construct city upgrades.</li>
+              <li>Recruit <strong>Advisors, Security, and Supporters</strong> to boost Reputation &amp; Public Support.</li>
+              <li>Reach <strong>Election Finale</strong> via the Dashboard (<kbd>TAB</kbd>) or after Mission 5 to claim the City!</li>
+            </ol>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-howto-ok" class="primary-btn">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MENU -->
+    <div id="pause-screen" class="overlay-screen modal-overlay">
+      <div class="modal-card compact">
+        <div class="modal-header">
+          <h2>GAME PAUSED</h2>
+        </div>
+        <div class="pause-buttons">
+          <button id="btn-resume" class="primary-btn">Resume Game</button>
+          <button id="btn-open-dashboard" class="secondary-btn">Election &amp; Team Dashboard (TAB)</button>
+          <button id="btn-pause-settings" class="secondary-btn">Settings</button>
+          <button id="btn-save-exit" class="secondary-btn danger">Save &amp; Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud" class="hud hidden">
+      <!-- Top Left: Player & Faction Card -->
+      <div class="hud-top-left">
+        <div class="hud-player-card">
+          <div class="hud-avatar" id="hud-faction-dot"></div>
+          <div class="hud-player-info">
+            <div class="hud-name-row">
+              <span id="hud-player-name">KCR</span>
+              <span id="hud-faction-name" class="faction-tag">Gulabi Sena</span>
+            </div>
+            <div class="health-bar-wrap">
+              <div id="hud-health-fill" class="health-bar-fill" style="width:100%"></div>
+              <span id="hud-health-text">HP 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-stats-strip">
+          <div class="stat-pill"><span>₹</span><strong id="hud-money">25.0L</strong></div>
+          <div class="stat-pill"><span>REP</span><strong id="hud-rep">100</strong></div>
+          <div class="stat-pill"><span>SUPPORT</span><strong id="hud-support">28%</strong></div>
+          <div class="stat-pill"><span>TIME</span><strong id="hud-clock">10:00</strong></div>
+        </div>
+      </div>
+
+      <!-- Top Center: Active Mission Tracker + Satire Label -->
+      <div class="hud-top-center">
+        <div class="hud-satire-chip">FICTIONAL POLITICAL SATIRE</div>
+        <div class="mission-box" id="hud-mission-box">
+          <div class="mission-header">
+            <span id="hud-mission-title">MISSION 1: CITY EXPLORER</span>
+            <span id="hud-mission-timer" class="mission-timer hidden">02:00</span>
+          </div>
+          <div id="hud-mission-obj" class="mission-obj">Head to QuadMinar Heritage Arch (0/4)</div>
+          <div id="hud-mission-dist" class="mission-dist">Distance: 120m</div>
+        </div>
+      </div>
+
+      <!-- Top Right: Controls & Pause -->
+      <div class="hud-top-right">
+        <button id="hud-weather-btn" class="hud-icon-btn" title="Toggle Rain (R)">
+          🌧 Rain
+        </button>
+        <button id="hud-time-btn" class="hud-icon-btn" title="Cycle Time (T)">
+          ☀ Time
+        </button>
+        <button id="hud-dashboard-btn" class="hud-icon-btn" title="Election & Team (TAB)">
+          📊 Election
+        </button>
+        <button id="hud-pause-btn" class="hud-icon-btn" title="Pause (ESC)">
+          ⏸ Pause
+        </button>
+      </div>
+
+      <!-- Bottom Left: Mini-map -->
+      <div class="hud-bottom-left">
+        <div class="minimap-frame">
+          <canvas id="minimap-canvas" width="180" height="180"></canvas>
+          <div class="minimap-label" id="hud-zone-name">Sagar Central</div>
+        </div>
+      </div>
+
+      <!-- Bottom Center: Interaction Prompt & Toast Notifications -->
+      <div class="hud-bottom-center">
+        <div id="hud-toast" class="hud-toast hidden"></div>
+        <div id="hud-prompt" class="hud-prompt hidden">
+          <kbd id="hud-prompt-key">F</kbd>
+          <span id="hud-prompt-text">Talk to Campaign Manager</span>
+        </div>
+        <div id="hud-pointer-hint" class="pointer-hint">Click anywhere in 3D view to steer camera with mouse • ESC to pause</div>
+      </div>
+
+      <!-- Bottom Right: Speedometer & Squad Info -->
+      <div class="hud-bottom-right">
+        <div id="hud-squad-pill" class="squad-pill">Team Squad: <strong>0</strong></div>
+        <div id="hud-vehicle-panel" class="vehicle-panel hidden">
+          <div id="hud-vehicle-name" class="vehicle-name">Campaign Fortuner</div>
+          <div class="speed-readout">
+            <span id="hud-speed">0</span>
+            <small>KM/H</small>
+          </div>
+          <div class="vehicle-hint">E: Exit • SPACE: Handbrake • H: Horn</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE DIALOGUE / MISSION / TEAM MODAL -->
+    <div id="dialog-overlay" class="overlay-screen modal-overlay">
+      <div class="dialog-card">
+        <div class="dialog-speaker-row">
+          <div id="dialog-badge" class="dialog-badge">CAMPAIGN MANAGER</div>
+          <button id="dialog-close" class="icon-close">✕</button>
+        </div>
+        <h3 id="dialog-speaker-name">Srinivas Rao (Fictional Advisor)</h3>
+        <p id="dialog-text" class="dialog-text"></p>
+        <div id="dialog-choices" class="dialog-choices"></div>
+      </div>
+    </div>
+
+    <!-- DEBATE MINIGAME MODAL (MISSION 4) -->
+    <div id="debate-overlay" class="overlay-screen modal-overlay">
+      <div class="debate-card">
+        <div class="debate-header">
+          <span class="debate-live">● LIVE SATIRE TV DEBATE</span>
+          <span id="debate-round">ROUND 1 / 3</span>
+        </div>
+        <div class="debate-meter-wrap">
+          <div class="debate-sides">
+            <span id="debate-player-side">YOU (KCR)</span>
+            <span id="debate-rival-side">RIVAL SPOKESPERSON</span>
+          </div>
+          <div class="debate-meter-track">
+            <div id="debate-meter-fill" class="debate-meter-fill" style="width:50%"></div>
+          </div>
+        </div>
+        <div class="debate-question-box">
+          <div class="debate-mod">Moderator:</div>
+          <p id="debate-question"></p>
+          <p id="debate-rival-quip" class="debate-rival-quip"></p>
+        </div>
+        <div id="debate-options" class="debate-options"></div>
+      </div>
+    </div>
+
+    <!-- ELECTION & TEAM DASHBOARD MODAL -->
+    <div id="dashboard-overlay" class="overlay-screen modal-overlay">
+      <div class="modal-card wide">
+        <div class="modal-header">
+          <h2>ELECTION &amp; CAMPAIGN DASHBOARD</h2>
+          <button id="dashboard-close" class="icon-close">✕</button>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-section">
+            <h3>Fictional Election Standings</h3>
+            <div class="faction-compare">
+              <div class="fc-row">
+                <div class="fc-head">
+                  <strong id="dash-f1-name">Gulabi Sena</strong>
+                  <span id="dash-f1-pct">52%</span>
+                </div>
+                <div class="fc-bar"><div id="dash-f1-bar" class="fc-fill pink" style="width:52%"></div></div>
+              </div>
+              <div class="fc-row">
+                <div class="fc-head">
+                  <strong id="dash-f2-name">Praja Alliance</strong>
+                  <span id="dash-f2-pct">48%</span>
+                </div>
+                <div class="fc-bar"><div id="dash-f2-bar" class="fc-fill blue" style="width:48%"></div></div>
+              </div>
+            </div>
+
+            <div class="dash-metrics">
+              <div><span>Election Score</span><strong id="dash-score">0</strong></div>
+              <div><span>Campaign Influence</span><strong id="dash-influence">0</strong></div>
+              <div><span>Missions Completed</span><strong id="dash-missions">0 / 5</strong></div>
+              <div><span>Public Support</span><strong id="dash-support">28%</strong></div>
+            </div>
+
+            <div class="mission-checklist" id="dash-mission-list"></div>
+          </div>
+
+          <div class="dash-section">
+            <h3>Political Team Roster</h3>
+            <p class="dash-sub">Recruit team members at your Party HQ or click below to hire remotely via Campaign HQ:</p>
+            <div id="dash-team-list" class="team-roster-list"></div>
+            <div class="election-cta">
+              <button id="btn-call-election" class="primary-btn full">Hold Grand Election Finale!</button>
+              <small id="election-cta-hint">Complete at least 3 missions or reach 55% support to call early polls, or finish all 5 missions for maximum victory.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL ELECTION RESULTS SCREEN -->
+    <div id="results-overlay" class="overlay-screen modal-overlay">
+      <div class="modal-card wide results-card">
+        <div class="results-banner" id="results-banner">ELECTION VERDICT • FICTIONAL SATIRE</div>
+        <h2 id="results-headline">VICTORY IN THE CITY!</h2>
+        <p id="results-subhead" class="results-subhead"></p>
+        <div id="results-constituencies" class="results-constituencies"></div>
+        <div class="results-totals" id="results-totals"></div>
+        <div class="modal-footer">
+          <button id="btn-results-continue" class="secondary-btn">Continue Free Roam</button>
+          <button id="btn-results-menu" class="primary-btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
